@@ -148,11 +148,11 @@ with analysis_tab:
     if uploaded_file is None and not pdfs:
         st.session_state.pop("analysis_result", None)
         st.caption(
-            "Try the sample dataset with the question “Which region had the highest total revenue?”"
+            "Try the sample dataset with the question “Compare total revenue, profit and profit margin by region.”"
         )
         st.download_button(
             "Download sample CSV",
-            Path(__file__).with_name("sample_business.csv").read_bytes(),
+            (Path(__file__).parent / "examples" / "sample_business.csv").read_bytes(),
             "sample_business.csv",
             "text/csv",
         )
@@ -160,7 +160,7 @@ with analysis_tab:
             "For a separate PDF demo, upload both briefs and ask “Why did revenue grow while profit fell?”"
         )
         for column, name in zip(st.columns(2), ["sales", "cost"]):
-            path = Path(__file__).parent / "output" / "pdf" / f"{name}.pdf"
+            path = Path(__file__).parent / "examples" / f"{name}.pdf"
             column.download_button(
                 f"Download {name} brief",
                 path.read_bytes(),
