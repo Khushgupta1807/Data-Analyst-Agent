@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* hide streamlit defaults — keep header so sidebar toggle works */
+.stDeployButton, #MainMenu, footer {
+    display: none !important;
+}
+
+/* make header transparent but keep sidebar toggle visible */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* style the sidebar collapse/expand toggle so it's always visible */
+button[data-testid="stSidebarCollapseButton"],
+button[data-testid="collapsedControl"] {
+    color: #667eea !important;
+    background: rgba(30, 30, 47, 0.9) !important;
+    border: 1px solid rgba(102, 126, 234, 0.4) !important;
+    border-radius: 8px !important;
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+    z-index: 999 !important;
+}
+button[data-testid="stSidebarCollapseButton"]:hover,
+button[data-testid="collapsedControl"]:hover {
+    background: rgba(102, 126, 234, 0.3) !important;
+    transform: scale(1.05);
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* header banner */
+.main-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem 2rem;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.main-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    color: white;
+}
+.main-header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin: 0.3rem 0 0 0;
+    color: #e8e8e8;
+}
+
+/* KPI cards — top strip */
+.kpi-card {
+    background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+    border: 1px solid rgba(102, 126, 234, 0.25);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+.kpi-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #667eea;
+    line-height: 1.2;
+    text-decoration: none !important;
+}
+.kpi-label {
+    font-size: 0.75rem;
+    color: #8888a8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0.2rem;
+}
+
+/* token optimization cards */
+.token-card {
+    background: linear-gradient(135deg, #0f3443 0%, #1a4a3a 100%);
+    border: 1px solid rgba(52, 232, 158, 0.25);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+.token-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #34e89e;
+    line-height: 1.2;
+    text-decoration: none !important;
+}
+.kpi-card *, .token-card * {
+    text-decoration: none !important;
+}
+.token-label {
+    font-size: 0.7rem;
+    color: #8888a8;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 0.2rem;
+}
+
+/* sidebar badges */
+.llm-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+    color: #1e1e2f;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+}
+.llm-badge-inactive {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+/* analyse button */
+.stButton > button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    width: 100%;
+    letter-spacing: 0.5px;
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}

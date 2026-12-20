@@ -5,8 +5,14 @@ Pass in a provider name and API key, get back a LangChain LLM.
 
 PROVIDERS = {
     "Groq": {
-        "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"],
-        "default": "llama-3.3-70b-versatile",
+        "models": [
+            "openai/gpt-oss-20b",
+            "openai/gpt-oss-120b",
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant",
+            "mixtral-8x7b-32768",
+        ],
+        "default": "openai/gpt-oss-20b",
         "key_prefix": "gsk_",
         "env_var": "GROQ_API_KEY",
     },
@@ -47,18 +53,24 @@ def get_llm(provider, api_key, model=None):
 
     if provider == "Groq":
         from langchain_groq import ChatGroq
+
         llm = ChatGroq(model=model_name, api_key=api_key, temperature=0)
 
     elif provider == "OpenAI":
         from langchain_openai import ChatOpenAI
+
         llm = ChatOpenAI(model=model_name, api_key=api_key, temperature=0)
 
     elif provider == "Google Gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
-        llm = ChatGoogleGenerativeAI(model=model_name, google_api_key=api_key, temperature=0)
+
+        llm = ChatGoogleGenerativeAI(
+            model=model_name, google_api_key=api_key, temperature=0
+        )
 
     elif provider == "Anthropic":
         from langchain_anthropic import ChatAnthropic
+
         llm = ChatAnthropic(model=model_name, api_key=api_key, temperature=0)
 
     else:

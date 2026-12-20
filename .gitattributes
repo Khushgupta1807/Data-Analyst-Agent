@@ -1,0 +1,4 @@
+*.pdf binary
+*.csv text eol=lf
+# Preserve Markdown line breaks inside quoted model responses.
+evaluation/gpt-oss-*.csv -whitespace

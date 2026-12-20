@@ -1,0 +1,60 @@
+case,kind,model,question,expected,completed,correct,cost,answer,tokens,calls,sources,seconds
+1,advanced,openai/gpt-oss-20b,What was total revenue in 2025? Give only the number.,330,True,True,,330.0,1474,2,,1.53
+2,advanced,openai/gpt-oss-20b,What was East's 2025 profit margin as a percent? Give only the number.,10,True,True,,10.0,6385,4,,5.508
+3,advanced,openai/gpt-oss-20b,What was West's percentage revenue growth from 2024 to 2025? Give only the number.,-10,True,True,,-10.0,1804,2,,1.591
+4,advanced,openai/gpt-oss-20b,What was the highest total profit of any region across both years? Give only the number.,85,True,True,,85,2060,2,,2.955
+5,advanced,openai/gpt-oss-20b,What was total cost in 2024 if cost equals revenue minus profit? Give only the number.,230,True,True,,230.0,1645,2,,1.337
+6,documents,openai/gpt-oss-20b,Why did revenue grow while profit fell?,sales.pdf cost.pdf,True,,,"**Analyst Report**
+
+**Key Findings**  
+- **Revenue Growth**: Revenue increased by 18 % driven by higher retail demand[2].  
+- **Profit Decline**: Profit fell because freight costs rose by 24 %[1].  
+
+**Limitations**  
+- The evidence does not provide absolute revenue or profit figures, only percentage changes.  
+- No information on other cost components, pricing strategy, or market conditions is available.  
+
+**Recommendations**  
+1. **Cost Management**: Investigate freight cost drivers and explore alternative logistics partners or routes to mitigate the 24 % increase.  
+2. **Revenue Optimization**: Continue leveraging retail demand but monitor whether the higher revenue can offset rising freight expenses.  
+3. **Data Collection**: Obtain detailed financial statements to assess the impact of other expenses and to model scenarios where freight costs are controlled.  
+
+**Conclusion**  
+Revenue grew due to stronger retail demand, while profit fell because freight costs increased significantly.",1206,2,cost.pdf sales.pdf,1.402
+7,documents,openai/gpt-oss-20b,What drove revenue growth?,sales.pdf,True,,,"**Answer:**  
+Revenue growth was driven by higher retail demand. [1]",2540,4,sales.pdf cost.pdf,3.09
+8,documents,openai/gpt-oss-20b,What increased freight costs?,abstain,True,,,"**Analyst Report – Freight Cost Increase**
+
+- **Key Figure**  
+  Freight costs rose by **24 %**[1].
+
+- **Limitations**  
+  - The evidence comes from a single source (cost.pdf) and does not provide context on the underlying drivers (e.g., fuel price spikes, capacity constraints, or contractual changes).  
+  - No comparative data from other periods or documents are available to confirm the trend or rule out reporting anomalies.
+
+- **Recommendations**  
+  1. **Investigate underlying causes**: Examine fuel price trends, carrier capacity, and contractual terms to identify the primary contributors to the 24 % rise.  
+  2. **Benchmark against peers**: Compare freight cost movements with industry peers to assess whether the increase is sector‑wide or company‑specific.  
+  3. **Review cost‑control strategies**: Evaluate current freight management practices and explore alternative logistics solutions (e.g., multimodal transport, renegotiated rates).  
+  4. **Monitor future trends**: Set up a monitoring framework to track freight cost fluctuations and their impact on profitability.
+
+*Note: No additional evidence was available to corroborate or explain the freight cost increase.*",1284,2,cost.pdf sales.pdf,1.666
+9,documents,openai/gpt-oss-20b,How many employees were hired?,abstain,True,,,INSUFFICIENT EVIDENCE,461,1,people.pdf,0.594
+10,documents,openai/gpt-oss-20b,What was the dividend payout?,abstain,True,,,No relevant PDF passage was found. Try a more specific question.,0,0,,0.015
+11,numeric,openai/gpt-oss-20b,What is the sum of Revenue? Give only the number.,30,True,True,,30,1387,2,,1.129
+12,numeric,openai/gpt-oss-20b,What is the mean of Cost? Give only the number.,3,True,True,,3.0,1332,2,,1.364
+13,numeric,openai/gpt-oss-20b,What is the median of Revenue? Give only the number.,7,True,True,,7.0,1588,2,,1.856
+14,numeric,openai/gpt-oss-20b,What is the min of Cost? Give only the number.,1,True,True,,1,1303,2,,1.289
+15,numeric,openai/gpt-oss-20b,What is the max of Revenue? Give only the number.,20,True,True,,20,1622,2,,1.713
+16,numeric,openai/gpt-oss-20b,What is the sum of Revenue? Give only the number.,90,True,True,,90,1340,2,,1.262
+17,numeric,openai/gpt-oss-20b,What is the mean of Cost? Give only the number.,9,True,True,,9.0,1618,2,,1.636
+18,numeric,openai/gpt-oss-20b,What is the median of Revenue? Give only the number.,21,True,True,,21.0,1661,2,,1.802
+19,numeric,openai/gpt-oss-20b,What is the min of Cost? Give only the number.,3,True,True,,3,1591,2,,1.891
+20,numeric,openai/gpt-oss-20b,What is the max of Revenue? Give only the number.,60,True,True,,60,1340,2,,1.459
+21,numeric,openai/gpt-oss-20b,What is the sum of Revenue? Give only the number.,150,True,True,,150,1431,2,,0.829
+22,numeric,openai/gpt-oss-20b,What is the mean of Cost? Give only the number.,15,True,True,,15.0,1331,2,,1.405
+23,numeric,openai/gpt-oss-20b,What is the median of Revenue? Give only the number.,35,True,True,,35.0,1321,2,,1.102
+24,numeric,openai/gpt-oss-20b,What is the min of Cost? Give only the number.,5,True,True,,5,1604,2,,1.189
+25,numeric,openai/gpt-oss-20b,What is the max of Revenue? Give only the number.,100,True,True,,100,1433,2,,1.194
+26,numeric,openai/gpt-oss-20b,What is the sum of Revenue? Give only the number.,210,True,True,,210,1318,2,,1.396
+27,numeric,openai/gpt-oss-20b,What is the mean of Cost? Give only the number.,21,True,True,,21.0,1628,2,,1.543

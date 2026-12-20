@@ -6,13 +6,17 @@ Supports Groq, OpenAI, Gemini, and Anthropic.
 import tiktoken
 from langchain_core.callbacks import BaseCallbackHandler
 
-
-# pricing per 1M tokens (approximate, mid-2025)
+# Uncached list prices per million tokens. See the model pages linked in README.
+GROQ_RATES = {
+    "openai/gpt-oss-20b": {"input": 0.17, "output": 0.36},
+    "openai/gpt-oss-120b": {"input": 0.33, "output": 0.71},
+}
+# Legacy provider estimates for models without individual rates.
 PRICING = {
     "Groq": {"input": 0.59, "output": 0.79},
-    "OpenAI": {"input": 0.15, "output": 0.60},       # gpt-4o-mini
-    "Google Gemini": {"input": 0.075, "output": 0.30}, # gemini-2.0-flash
-    "Anthropic": {"input": 3.00, "output": 15.00},     # claude-sonnet
+    "OpenAI": {"input": 0.15, "output": 0.60},  # gpt-4o-mini
+    "Google Gemini": {"input": 0.075, "output": 0.30},  # gemini-2.0-flash
+    "Anthropic": {"input": 3.00, "output": 15.00},  # claude-sonnet
 }
 
 
@@ -21,7 +25,7 @@ def count_tokens(text, model="cl100k_base"):
     try:
         enc = tiktoken.get_encoding(model)
         return len(enc.encode(text))
-    except Exception:
+    except (ValueError, OSError, ImportError, RuntimeError):
         return len(text) // 4
 
 
@@ -31,7 +35,8 @@ class TokenTracker(BaseCallbackHandler):
     Works across providers by checking multiple metadata locations.
     """
 
-    def __init__(self, provider="Groq"):
+    def __init__(self, provider="Groq", model=None):
+        self.model = model
         self.provider = provider
         self.steps = []
         self.total_input = 0
@@ -60,7 +65,9 @@ class TokenTracker(BaseCallbackHandler):
                         if "usage" in info:
                             u = info["usage"]
                             input_tk = u.get("prompt_tokens", u.get("input_tokens", 0))
-                            output_tk = u.get("completion_tokens", u.get("output_tokens", 0))
+                            output_tk = u.get(
+                                "completion_tokens", u.get("output_tokens", 0)
+                            )
                         # anthropic style
                         elif "usage" not in info and "input_tokens" in info:
                             input_tk = info.get("input_tokens", 0)
@@ -75,7 +82,11 @@ class TokenTracker(BaseCallbackHandler):
                             output_tk = meta.get("output_tokens", 0)
 
                         # also check response_metadata
-                        if input_tk == 0 and hasattr(msg, "response_metadata") and msg.response_metadata:
+                        if (
+                            input_tk == 0
+                            and hasattr(msg, "response_metadata")
+                            and msg.response_metadata
+                        ):
                             rm = msg.response_metadata
                             if "token_usage" in rm:
                                 tu = rm["token_usage"]
@@ -83,17 +94,23 @@ class TokenTracker(BaseCallbackHandler):
                                 output_tk = tu.get("completion_tokens", 0)
                             elif "usage" in rm:
                                 tu = rm["usage"]
-                                input_tk = tu.get("prompt_tokens", tu.get("input_tokens", 0))
-                                output_tk = tu.get("completion_tokens", tu.get("output_tokens", 0))
+                                input_tk = tu.get(
+                                    "prompt_tokens", tu.get("input_tokens", 0)
+                                )
+                                output_tk = tu.get(
+                                    "completion_tokens", tu.get("output_tokens", 0)
+                                )
 
         self.total_input += input_tk
         self.total_output += output_tk
-        self.steps.append({
-            "step": len(self.steps) + 1,
-            "input_tokens": input_tk,
-            "output_tokens": output_tk,
-            "total": input_tk + output_tk,
-        })
+        self.steps.append(
+            {
+                "step": len(self.steps) + 1,
+                "input_tokens": input_tk,
+                "output_tokens": output_tk,
+                "total": input_tk + output_tk,
+            }
+        )
 
     @property
     def total_tokens(self):
@@ -102,6 +119,8 @@ class TokenTracker(BaseCallbackHandler):
     @property
     def estimated_cost(self):
         pricing = PRICING.get(self.provider, PRICING["Groq"])
+        if self.provider == "Groq":
+            pricing = GROQ_RATES.get(self.model, pricing)
         input_cost = (self.total_input / 1_000_000) * pricing["input"]
         output_cost = (self.total_output / 1_000_000) * pricing["output"]
         return input_cost + output_cost

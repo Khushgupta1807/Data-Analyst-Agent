@@ -1,0 +1,41 @@
+OrderID,Date,Region,Category,Product,Channel,CustomerType,Quantity,UnitPrice,Discount,Revenue,Cost,Profit,Rating,Returned
+1001,2025-01-05,North,Electronics,Laptop,Online,Premium,2,899.99,0.1,1619.98,1200.0,419.98,4.5,No
+1002,2025-01-08,South,Furniture,Office Chair,Store,Regular,5,249.99,0.0,1249.95,875.0,374.95,3.8,No
+1003,2025-01-12,East,Electronics,Headphones,Online,Premium,10,79.99,0.15,679.92,400.0,279.92,4.7,No
+1004,2025-01-15,West,Clothing,Winter Jacket,Store,Regular,3,129.99,0.05,370.47,210.0,160.47,4.2,No
+1005,2025-01-18,North,Electronics,Smartphone,Online,Premium,4,699.99,0.2,2239.97,2000.0,239.97,4.1,Yes
+1006,2025-01-22,South,Furniture,Standing Desk,Online,Regular,2,549.99,0.0,1099.98,700.0,399.98,4.9,No
+1007,2025-01-25,East,Clothing,Running Shoes,Store,Walk-in,8,89.99,0.1,647.93,400.0,247.93,3.5,No
+1008,2025-02-01,West,Food,Organic Coffee,Online,Premium,20,14.99,0.0,299.8,160.0,139.8,4.8,No
+1009,2025-02-05,North,Electronics,Tablet,Store,Regular,3,449.99,0.12,1187.97,900.0,287.97,3.9,Yes
+1010,2025-02-08,South,Furniture,Bookshelf,Online,Walk-in,1,199.99,0.0,199.99,120.0,79.99,4.0,No
+1011,2025-02-12,East,Clothing,Formal Shirt,Store,Premium,6,59.99,0.05,342.24,180.0,162.24,,No
+1012,2025-02-15,West,Food,Protein Bars,Online,Regular,15,24.99,0.1,337.37,200.0,137.37,4.3,No
+1013,2025-02-20,North,Electronics,Wireless Mouse,Store,Walk-in,12,34.99,0.0,419.88,240.0,179.88,4.6,No
+1014,2025-02-25,South,Clothing,Denim Jeans,Online,Premium,4,69.99,0.15,237.97,160.0,77.97,3.7,Yes
+1015,2025-03-01,East,Furniture,Ergonomic Chair,Store,Regular,2,399.99,0.08,735.98,500.0,235.98,4.4,No
+1016,2025-03-05,West,Electronics,Monitor,Online,Premium,3,329.99,0.1,890.97,660.0,230.97,4.2,No
+1017,2025-03-08,North,Food,Green Tea Set,Store,Walk-in,10,19.99,0.0,199.9,100.0,99.9,,No
+1018,2025-03-12,South,Clothing,Sports T-shirt,Online,Regular,7,29.99,0.05,199.43,105.0,94.43,3.6,No
+1019,2025-03-15,East,Electronics,Power Bank,Store,Premium,9,49.99,0.0,449.91,270.0,179.91,4.5,No
+1020,2025-03-18,West,Furniture,TV Stand,Online,Regular,1,279.99,0.12,246.39,170.0,76.39,3.8,No
+1021,2025-03-22,North,Food,Almond Butter,Store,Walk-in,8,12.99,0.0,103.92,56.0,47.92,4.7,No
+1022,2025-03-25,South,Electronics,Smartwatch,Online,Premium,5,199.99,0.2,799.96,600.0,199.96,4.0,Yes
+1023,2025-04-01,East,Clothing,Leather Belt,Store,Regular,10,39.99,0.05,379.91,200.0,179.91,4.1,No
+1024,2025-04-05,West,Furniture,Dining Table,Online,Premium,1,799.99,0.15,679.99,500.0,179.99,,No
+1025,2025-04-08,North,Electronics,USB-C Hub,Store,Walk-in,15,29.99,0.0,449.85,225.0,224.85,4.3,No
+1026,2025-04-12,South,Food,Dark Chocolate,Online,Regular,12,9.99,0.1,107.89,60.0,47.89,4.8,No
+1027,2025-04-15,East,Clothing,Yoga Pants,Store,Premium,6,54.99,0.0,329.94,180.0,149.94,4.4,No
+1028,2025-04-18,West,Electronics,Bluetooth Speaker,Online,Regular,4,69.99,0.08,257.56,180.0,77.56,3.9,No
+1029,2025-04-22,North,Furniture,Corner Desk,Store,Walk-in,2,349.99,0.1,629.98,420.0,209.98,4.2,Yes
+1030,2025-04-25,South,Food,Matcha Powder,Online,Premium,6,22.99,0.0,137.94,72.0,65.94,4.6,No
+1031,2025-05-01,East,Electronics,Webcam,Store,Regular,7,59.99,0.05,398.93,280.0,118.93,3.7,No
+1032,2025-05-05,West,Clothing,Rain Jacket,Online,Premium,3,99.99,0.12,263.97,180.0,83.97,4.0,No
+1033,2025-05-08,North,Food,Granola Mix,Store,Walk-in,10,8.99,0.0,89.9,45.0,44.9,4.5,No
+1034,2025-05-12,South,Furniture,Wall Shelf,Online,Regular,4,89.99,0.05,341.96,200.0,141.96,,No
+1035,2025-05-15,East,Electronics,Keyboard,Store,Premium,8,79.99,0.1,575.93,400.0,175.93,4.3,No
+1036,2025-05-18,West,Clothing,Wool Scarf,Online,Walk-in,5,34.99,0.0,174.95,100.0,74.95,3.8,No
+1037,2025-05-22,North,Food,Honey Jar,Store,Regular,9,11.99,0.0,107.91,54.0,53.91,4.7,No
+1038,2025-05-25,South,Electronics,Earbuds,Online,Premium,6,49.99,0.15,254.95,180.0,74.95,4.1,Yes
+1039,2025-06-01,East,Furniture,Shoe Rack,Store,Walk-in,3,69.99,0.0,209.97,120.0,89.97,4.0,No
+1040,2025-06-03,West,Clothing,Polo Shirt,Online,Regular,10,44.99,0.08,413.91,250.0,163.91,4.2,No

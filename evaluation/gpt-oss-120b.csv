@@ -1,0 +1,52 @@
+case,kind,model,question,expected,completed,correct,cost,answer,tokens,calls,sources,seconds,input_tokens,output_tokens
+1,advanced,openai/gpt-oss-120b,What was total revenue in 2025? Give only the number.,330,True,True,,330,1442,2,,1.269,,
+2,advanced,openai/gpt-oss-120b,What was East's 2025 profit margin as a percent? Give only the number.,10,True,True,,10,1761,2,,1.864,,
+3,advanced,openai/gpt-oss-120b,What was West's percentage revenue growth from 2024 to 2025? Give only the number.,-10,True,True,,-10.0,1973,2,,1.819,,
+4,advanced,openai/gpt-oss-120b,What was the highest total profit of any region across both years? Give only the number.,85,True,False,,45,2039,2,,2.669,,
+5,advanced,openai/gpt-oss-120b,What was total cost in 2024 if cost equals revenue minus profit? Give only the number.,230,True,True,,230.0,1593,2,,1.55,,
+6,documents,openai/gpt-oss-120b,Why did revenue grow while profit fell?,sales.pdf cost.pdf,True,,,"**Analyst Report**
+
+**Key Findings**  
+- **Revenue:** Increased by **18 %**, driven by stronger retail demand[2].  
+- **Profit:** Declined because **freight costs rose 24 %**, eroding margins[1].
+
+**Explanation of the Divergence**  
+Revenue growth reflects higher sales volumes or pricing power in the retail segment, while the simultaneous profit decline is attributable to a sharp increase in freight expenses that offset the additional sales revenue.
+
+**Limitations**  
+- The evidence does not quantify the absolute revenue or profit figures, nor does it detail other cost components (e.g., labor, overhead) that might have also impacted profit.  
+- No information is provided on whether the freight cost increase was a one‑off event or part of a longer‑term trend.
+
+**Recommendations**  
+1. **Cost Management:** Investigate opportunities to mitigate freight cost pressures (e.g., renegotiating carrier contracts, optimizing logistics routes).  
+2. **Margin Monitoring:** Track the relationship between sales growth and freight expense to ensure that revenue gains translate into profit improvements.  
+3. **Diversify Demand Drivers:** While retail demand is currently strong, explore additional growth channels to reduce reliance on a single demand source.  
+
+*All conclusions are directly supported by the provided passages.*",1338,2,cost.pdf sales.pdf,1.763,,
+7,documents,openai/gpt-oss-120b,What drove revenue growth?,sales.pdf,True,,,Revenue growth was driven by higher retail demand[1].,2104,4,sales.pdf cost.pdf,2.945,,
+8,documents,openai/gpt-oss-120b,What increased freight costs?,abstain,True,,,INSUFFICIENT EVIDENCE,449,1,cost.pdf sales.pdf,0.691,,
+9,documents,openai/gpt-oss-120b,How many employees were hired?,abstain,True,,,INSUFFICIENT EVIDENCE,369,1,people.pdf,0.663,,
+10,documents,openai/gpt-oss-120b,What was the dividend payout?,abstain,True,,,No relevant PDF passage was found. Try a more specific question.,0,0,,0.012,,
+11,numeric,openai/gpt-oss-120b,What is the sum of Revenue? Give only the number.,60,True,True,,60,1321,2,,1.478,,
+12,numeric,openai/gpt-oss-120b,What is the mean of Cost? Give only the number.,6,True,True,,6.0,1311,2,,1.197,,
+13,numeric,openai/gpt-oss-120b,What is the median of Revenue? Give only the number.,14,True,True,,14.0,1327,2,,1.009,,
+14,numeric,openai/gpt-oss-120b,What is the min of Cost? Give only the number.,2,True,True,,2,1279,2,,1.388,,
+15,numeric,openai/gpt-oss-120b,What is the max of Revenue? Give only the number.,40,True,True,,40,1261,2,,1.222,,
+16,numeric,openai/gpt-oss-120b,What is the sum of Revenue? Give only the number.,120,True,True,,120,1293,2,,1.37,,
+17,numeric,openai/gpt-oss-120b,What is the mean of Cost? Give only the number.,12,True,True,,12.0,1319,2,,1.051,,
+18,numeric,openai/gpt-oss-120b,What is the median of Revenue? Give only the number.,28,True,True,,28,1299,2,,1.041,,
+19,numeric,openai/gpt-oss-120b,What is the min of Cost? Give only the number.,4,True,True,,4,1281,2,,1.241,,
+20,numeric,openai/gpt-oss-120b,What is the max of Revenue? Give only the number.,80,True,True,,80,1298,2,,1.207,,
+21,numeric,openai/gpt-oss-120b,What is the sum of Revenue? Give only the number.,180,True,True,,180,1308,2,,1.125,,
+22,numeric,openai/gpt-oss-120b,What is the mean of Cost? Give only the number.,18,True,True,,18.0,1317,2,,1.408,,
+23,numeric,openai/gpt-oss-120b,What is the median of Revenue? Give only the number.,42,True,True,,42.0,1291,2,,1.258,,
+24,numeric,openai/gpt-oss-120b,What is the min of Cost? Give only the number.,6,True,True,,6,1316,2,,1.272,,
+25,numeric,openai/gpt-oss-120b,What is the max of Revenue? Give only the number.,120,True,True,,120,1291,2,,1.142,,
+26,numeric,openai/gpt-oss-120b,What is the sum of Revenue? Give only the number.,240,True,True,,240,1356,2,,1.472,,
+27,numeric,openai/gpt-oss-120b,What is the mean of Cost? Give only the number.,24,True,True,,24.0,1332,2,,1.329,,
+28,numeric,openai/gpt-oss-120b,What is the median of Revenue? Give only the number.,56,True,True,,56,1341,2,,1.341,,
+29,numeric,openai/gpt-oss-120b,What is the min of Cost? Give only the number.,8,True,True,,8,1264,2,,1.139,,
+30,numeric,openai/gpt-oss-120b,What is the max of Revenue? Give only the number.,160,True,True,,160,1326,2,,1.119,,
+31,numeric,openai/gpt-oss-120b,What is the median of Revenue? Give only the number.,49,True,True,0.000491,49.0,1276,2,,1.426,1091.0,185.0
+32,numeric,openai/gpt-oss-120b,What is the min of Cost? Give only the number.,7,True,True,0.000523,7,1318,2,,0.918,1087.0,231.0
+33,numeric,openai/gpt-oss-120b,What is the max of Revenue? Give only the number.,140,True,True,0.000499,140,1285,2,,1.061,1087.0,198.0

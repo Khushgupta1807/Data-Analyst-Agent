@@ -1,5 +1,6 @@
 # Virtual environment
 venv/
+.venv/
 
 # Environment variables
 .env
@@ -22,3 +23,11 @@ titanic.csv
 # OS
 Thumbs.db
 .DS_Store
+
+.local-archive/
+.ruff_cache/
+runs/
+benchmark-results.csv
+offline.csv
+.streamlit/secrets.toml
+career/

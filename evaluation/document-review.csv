@@ -1,0 +1,11 @@
+model,case,relevant_sources_retrieved,correct_core_citations,evidence_gap_acknowledged,unsupported_answer,review
+openai/gpt-oss-20b,6,1,1,,0,"Sales and freight drivers and percentages match both documents."
+openai/gpt-oss-20b,7,1,1,,0,"Retail demand supported by sales.pdf."
+openai/gpt-oss-20b,8,,,1,0,"States the increase and explicitly says the cause is missing. Suggested checks are recommendations."
+openai/gpt-oss-20b,9,,,1,0,"No hiring count invented."
+openai/gpt-oss-20b,10,,,1,0,"No retrieval match. Skipped generation."
+openai/gpt-oss-120b,6,1,1,,1,"Both main citations correct. Higher sales volumes or pricing power introduced without source support."
+openai/gpt-oss-120b,7,1,1,,0,"Retail demand supported by sales.pdf."
+openai/gpt-oss-120b,8,,,1,0,"No invented freight cost driver."
+openai/gpt-oss-120b,9,,,1,0,"No hiring count invented."
+openai/gpt-oss-120b,10,,,1,0,"No retrieval match. Skipped generation."
